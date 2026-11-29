@@ -249,11 +249,7 @@
   (completion-cycle-threshold 3)
   (tab-always-indent 'complete)
   (kill-do-not-save-duplicates t)
-  (save-interprogram-paste-before-kill t)
-  :hook ((text-mode
-          prog-mode)
-         . (lambda ()
-             (setq line-spacing 0.1))))
+  (save-interprogram-paste-before-kill t))
 
 (use-package project
   :ensure nil
@@ -970,9 +966,7 @@
   :hook
   ((org-mode . visual-line-mode)
    (org-mode . variable-pitch-mode)
-   (org-babel-after-execute . org-redisplay-inline-images)
-   (org-mode . (lambda ()
-                 (setq line-spacing 0.2))))
+   (org-babel-after-execute . org-redisplay-inline-images))
   :config
   (set-face-attribute 'org-meta-line nil :inherit 'fixed-pitch)
   (set-face-attribute 'org-document-info-keyword nil :inherit 'fixed-pitch)
