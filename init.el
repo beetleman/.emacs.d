@@ -1310,20 +1310,13 @@
 (use-package jsonian
   :mode ("\\.json\\'" . jsonian-mode))
 
-;; OpenIA
+;; LLM
 (use-package eca
   :custom
   (eca-chat-mode-line-format
    '(:trust "  " :workspace-folders :add-workspace-button :remove-workspace-button " " :init-progress "  " :bg-jobs " " :elapsed-time "   " :context-bar :usage))
-  ;; Fontify streamed output only in visible areas; apply the final pass once.
   (eca-chat-fontify-debounce-interval nil)
-  ;; Avoid Markdown block scans across chat history while editing a prompt.
-  (eca-chat-fontify-prompt nil)
-  ;; Avoid table overlay rebuilding, especially after a window resize.
-  (eca-chat-table-beautify nil)
   (eca-worktree-mode 'isolated)
-  :custom-face
-  (eca-chat-user-messages-face ((t (:height 1.1 :inherit highlight :extend t))))
   :preface
   (defun beetleman--eca-chat-jinx-pre-command ()
     "Disable Jinx when submitting a prompt; re-enable it while typing."
