@@ -283,6 +283,12 @@
   :bind ("C-x C-b" . ibuffer)
   :init (setq ibuffer-filter-group-name-face '(:inherit (font-lock-string-face bold))))
 
+(use-package flymake
+  :custom
+  (flymake-inline-diagnostics 'short)
+  (flymake-fringe-indicator-position 'right-fringe)
+  (flymake-margin-indicator-position 'right-margin))
+
 ;;; THIRD-PARTY PACKAGES
 
 (use-package compile-angel
