@@ -1317,6 +1317,8 @@
    '(:trust "  " :workspace-folders :add-workspace-button :remove-workspace-button " " :init-progress "  " :bg-jobs " " :elapsed-time "   " :context-bar :usage))
   (eca-chat-fontify-debounce-interval nil)
   (eca-worktree-mode 'isolated)
+  (eca-chat-expandable-block-arrows t)
+  (eca-chat-hide-markdown-markup nil)
   :preface
   (defun beetleman--eca-chat-jinx-pre-command ()
     "Disable Jinx when submitting a prompt; re-enable it while typing."
