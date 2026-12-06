@@ -1341,12 +1341,13 @@
                 (cons wrapper command)))
       (message "eca: %s not found or not executable; launching unwrapped" wrapper))))
 
-(use-package agent-shell
-  :config
-  (setq agent-shell-goose-authentication
-        (agent-shell-make-goose-authentication :none t)))
-
 (comment
+ ;; Not in use right now, but kept here to quickly re-enable without searching through Git history.
+ (use-package agent-shell
+   :config
+   (setq agent-shell-goose-authentication
+         (agent-shell-make-goose-authentication :none t)))
+
  (use-package gptel
    :pin nongnu
    :hook (gptel-mode . gptel-highlight-mode)
