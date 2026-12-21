@@ -177,6 +177,26 @@
 (setq package-user-dir (expand-file-name "elpa" user-emacs-directory))
 (package-initialize)
 
+(defun beetleman--backup-elpa ()
+  "Start a background ELPA backup after initialization.
+The script backs up only when the package-name/version inventory changes."
+  (let ((default-directory user-emacs-directory))
+    (make-process
+     :name "elpa-backup"
+     :buffer (get-buffer-create "*ELPA backup*")
+     :command (list "bash" (expand-file-name "bin/backup_elpa.sh"
+                                             user-emacs-directory))
+     :connection-type 'pipe
+     :noquery t
+     :sentinel
+     (lambda (process event)
+       (when (and (memq (process-status process) '(exit signal))
+                  (not (and (eq (process-status process) 'exit)
+                            (zerop (process-exit-status process)))))
+         (message "ELPA backup failed; see *ELPA backup*: %s" event))))))
+
+(add-hook 'emacs-startup-hook #'beetleman--backup-elpa)
+
 ;; upgrade buildin packages
 (setopt package-install-upgrade-built-in t)
 

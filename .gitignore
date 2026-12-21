@@ -18,7 +18,7 @@ elpa
 /abbrev_defs
 /bookmarks
 /url/
-/elpa-*.tar.gz
+/elpa_backup/
 /tree-sitter/
 /eglot-java-eclipse-jdt-cache/
 /share/
