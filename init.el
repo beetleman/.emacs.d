@@ -202,7 +202,10 @@ The script backs up only when the package-name/version inventory changes."
 
 ;; update the package metadata is the local cache is missing
 (unless package-archive-contents
-  (package-refresh-contents))
+  (condition-case err
+      (package-refresh-contents)
+    (error (message "Cannot refresh package archives: %s"
+                    (error-message-string err)))))
 
 ;; `use-package' is built in since Emacs 29.
 (setq use-package-always-ensure t

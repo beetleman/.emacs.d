@@ -23,6 +23,7 @@
 
 ;; I handle package init in `init.el' file
 (setq package-enable-at-startup nil)
+(setq package-quickstart t)
 
 (prefer-coding-system 'utf-8)
 
