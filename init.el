@@ -319,6 +319,7 @@ The script backs up only when the package-name/version inventory changes."
   (setq compile-angel-verbose nil
         compile-angel-debug nil
         native-comp-async-jobs-number 8)
+  (setq compile-angel-exclude-core-emacs-directory t)
   (push "/init.el" compile-angel-excluded-path-suffixes)
   (push "/early-init.el" compile-angel-excluded-path-suffixes)
   (with-eval-after-load 'savehist
@@ -524,6 +525,7 @@ The script backs up only when the package-name/version inventory changes."
                    (python-mode     . python-ts-mode)
                    (javascript-mode . js-ts-mode)
                    (js-mode         . js-ts-mode)
+                   (java-mode       . java-ts-mode)
                    (conf-toml-mode  . toml-ts-mode)
                    (yaml-mode       . yaml-ts-mode)
                    (typescript-mode . typescript-ts-mode)
