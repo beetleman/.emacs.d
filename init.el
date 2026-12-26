@@ -1658,23 +1658,6 @@ The script backs up only when the package-name/version inventory changes."
 
 (use-package dape
   :config
-  (add-to-list 'dape-configs
-               `(jdtls
-                 modes (java-mode java-ts-mode)
-                 fn (lambda (config)
-                      (with-current-buffer
-                          (find-file-noselect (expand-file-name (plist-get config :program)
-                                                                (project-root (project-current))))
-                        (thread-first
-                          config
-                          (plist-put :hostname "localhost")
-                          (plist-put :port (eglot-execute-command (eglot-current-server)
-                                                                  "vscode.java.startDebugSession" nil))
-                          (plist-put :projectName (project-name (project-current))))))
-                 :program dape-buffer-default
-                 :request "attach"
-                 :hostname "localhost"
-                 :port 8000))
   (defun beetleman--dape-elixir-test-fn (config)
     "Narrow CONFIG to the test file at point, or leave it as the whole suite."
     (let* ((project (dape-cwd))
