@@ -1687,7 +1687,35 @@ The script backs up only when the package-name/version inventory changes."
                                   :taskArgs ["--no-halt"]))
     (add-to-list 'dape-configs
                  `(elixir-phx-server ,@elixir
-                                     :task "phx.server"))))
+                                     :task "phx.server")))
+
+  (defun beetleman--java-debug-server (config)
+    (let ((server (eglot-current-server)))
+      (unless server
+        (user-error "No eglot server in %s" (current-buffer)))
+      (unless (seq-contains-p (eglot-server-capable
+                               :executeCommandProvider :commands)
+                              "vscode.java.resolveClasspath")
+        (user-error "Jdtls instance does not bundle java-debug"))
+      server))
+
+  (defun beetleman--dape-java-attach-fn (config)
+    (plist-put config 'port (with-no-warnings
+                              (eglot-execute-command
+                               (beetleman--java-debug-server config)
+                               "vscode.java.startDebugSession" nil))))
+
+  (add-to-list 'dape-configs
+               `(jdtls-test-attach
+                 modes (java-mode java-ts-mode)
+                 ensure beetleman--java-debug-server
+                 fn beetleman--dape-java-attach-fn
+                 host "localhost"
+                 :type "java"
+                 :request "attach"
+                 :hostName "localhost"
+                 ;; JDWP port of the test JVM, as in `eglot-java-debug-jvm-arg'.
+                 :port 8000)))
 
 (use-package jarchive
   :after eglot
