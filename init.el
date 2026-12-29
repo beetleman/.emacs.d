@@ -1361,11 +1361,23 @@ The script backs up only when the package-name/version inventory changes."
       (add-hook 'pre-command-hook #'beetleman--eca-chat-jinx-pre-command nil t)))
   :hook (eca-chat-mode . beetleman--eca-chat-jinx-setup)
   :config
-  (let ((wrapper (expand-file-name "~/.config/eca/wrapper.sh")))
+  ;; If ~/.config/eca/wrapper is executable, the server is started through it.
+  ;; The wrapper is language-agnostic and machine-specific — swap the file per
+  ;; machine (bwrap, jai, firejail, ...). Contract it must honour:
+  ;;     wrapper [--roots DIR ...] -- COMMAND [ARG ...]
+  ;; A documented bash example to copy and adapt: bin/eca-wrapper.example.sh
+  (let ((wrapper (expand-file-name "~/.config/eca/wrapper")))
     (if (file-executable-p wrapper)
-        (setq eca-process-wrapper-function
-              (lambda (command _roots)
-                (cons wrapper command)))
+        (progn
+          ;; A sandboxed server's host PID means nothing to the client, and the
+          ;; server's parent-process watchdog would shut it down at startup.
+          (setq eca-send-process-id nil)
+          (setq eca-process-wrapper-function
+                (lambda (command roots)
+                  (append (list wrapper "--roots")
+                          (mapcar #'expand-file-name roots)
+                          (list "--")
+                          command))))
       (message "eca: %s not found or not executable; launching unwrapped" wrapper))))
 
 (comment
